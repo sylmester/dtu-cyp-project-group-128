@@ -25,10 +25,8 @@ while True:
         capture_output=True,
         text=True,
     )
-
+    
     job_status = status_result.stdout.strip()
-    print(job_status)
-
     if job_status == "DONE":
         break
     if job_status == "EXIT":
