@@ -9,4 +9,4 @@
 
 cd "${LS_SUBCWD}"
 source .venv/bin/activate
-python -u testing/optuna_simple.py
+python -u optuna_lgbm.py
