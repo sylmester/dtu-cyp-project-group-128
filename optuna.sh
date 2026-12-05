@@ -9,4 +9,4 @@
 
 cd "${LS_SUBCWD}"
 source .venv/bin/activate
-python -u optuna_lgbm.py
+python -u optuna_atom_jepa.py

@@ -6,3 +6,5 @@ outputs
 runs
 
 *.pyc
+
+.hf_cache

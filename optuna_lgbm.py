@@ -8,7 +8,8 @@ import time
 import optuna
 
 
-task = "regression" 
+study_name = "lgbm_full_tuning_cls" # IMPORTANT: change the name starts a new study
+task = "classification" # classification | regression 
 model = "morgan_rdkit_lgbm" # atom_jepa | morgan_rdkit_lgbm |
 
 direction = "minimize" if task == "regression" else "maximize" # direction of objective function
@@ -69,7 +70,7 @@ def objective(trial):
             break
             
 
-        time.sleep(15)
+        time.sleep(60)
 
     print(job_status)
 
@@ -90,7 +91,7 @@ def objective(trial):
 
 
 study = optuna.create_study(
-    study_name="lgbm_full_tuning",
+    study_name=study_name,
     storage="sqlite:///optuna_study.db", # saves the trials in optuna_study.db
     direction=direction,
     load_if_exists=True, # lets the script continue from saved trials.
