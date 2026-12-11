@@ -8,9 +8,12 @@ import time
 import optuna
 
 
-study_name = "atom_jepa_full_tuning_reg" # IMPORTANT: change the name starts a new study
-task = "regression" # classification | regression 
-model = "atom_jepa" # atom_jepa | morgan_rdkit_lgbm
+
+task = "classification" # classification | regression 
+task_short = "reg" if task == "regression" else "cls"
+
+study_name = f"atom_jepa_full_tuning_{task_short}" # IMPORTANT: change the name starts a new study
+model = "atom_jepa" # atom_jepa
 
 direction = "minimize" if task == "regression" else "maximize" # direction of objective function
 

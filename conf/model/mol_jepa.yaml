@@ -11,7 +11,7 @@ model:
   readout_input_dim: 512 # 512 | 6144
 
 train:
-  epochs: 20
+  epochs: 15
   batch_size: 8
   weight_decay: 1.0e-4
   grad_clip: 1.0
