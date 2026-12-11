@@ -6,8 +6,9 @@ defaults:
 model:
   name: mol_jepa
   type: mol_jepa
-  freeze_encoder: True # true trains only the readout head
+  freeze_encoder: True
   readout_lr: 1.0e-3
+  readout_input_dim: 512 # 512 | 6144
 
 train:
   epochs: 20
