@@ -17,34 +17,62 @@ FINAL_MODELS = ["morgan_rdkit_lgbm", "atom_jepa", "mol_jepa"]
 
 configs = {
     "morgan_rdkit_lgbm": {
-        "learning_rate": 1,
-        "num_leaves": 1,
-        "reg_lambda": 1,
-        "min_child_samples": 1,
-        "colsample_bytree": 1,
-        "subsample": 1,
+        "classification": {
+            "learning_rate": 0.0926,
+            "num_leaves": 183,
+            "reg_lambda": 26.10,
+            "min_child_samples": 9,
+            "colsample_bytree": 0.99,
+            "subsample": 0.56,
+        },
+        "regression": {
+            "learning_rate": 0.00312,
+            "num_leaves": 172,
+            "reg_lambda": 0.0384,
+            "min_child_samples": 15,
+            "colsample_bytree": 0.71,
+            "subsample": 0.54,
+        },
     },
     "atom_jepa": {
-        "encoder_lr": 1,
-        "readout_lr": 1,
-        "weight_decay": 1,
-        "dropout": 1,
-        "hidden_dim": 1,
-        "batch_size": 1
+        "classification": {
+            "encoder_lr": 1.1e-5,
+            "readout_lr": 8.7e-4,
+            "weight_decay": 1.0e-3,
+            "dropout": 0.15,
+            "hidden_dim": 256,
+            "batch_size": 32,
+        },
+        "regression": {
+            "encoder_lr": 3.5e-6,
+            "readout_lr": 4.7e-4,
+            "weight_decay": 1.1e-3,
+            "dropout": 0.42,
+            "hidden_dim": 128,
+            "batch_size": 8,
+        },
     },
     "mol_jepa": {
-        "readout_lr": 1,
-        "readout_input_dim": 1,
-        "weight_decay": 1,
-        "dropout": 1
-    }
+        "classification": {
+            "readout_lr": 0.00036,
+            "readout_input_dim": 512,
+            "weight_decay": 0.00102,
+            "dropout": 0.037,
+        },
+        "regression": {
+            "readout_lr": 2.57e-5,
+            "readout_input_dim": 6144,
+            "weight_decay": 3.70e-5,
+            "dropout": 0.359,
+        },
+    },
 }
 
 
 for model in FINAL_MODELS:
 
     # Get the chosen model config
-    config = configs[model]
+    config = configs[model][task]
 
     # Get the overrides correctly formatted
     override_parts = []
