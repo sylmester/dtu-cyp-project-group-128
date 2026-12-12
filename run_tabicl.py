@@ -11,8 +11,9 @@ from finetune import metrics
 from omegaconf import OmegaConf
 
 # We already have the splits
+
 cfg = OmegaConf.load('conf/config.yaml')
-task = cfg.task
+task = "regression" # regression | classification
 targets = REG if task == 'regression' else CLS
 train = pd.read_csv(f'data/{task}/train.csv')
 val = pd.read_csv(f'data/{task}/val.csv')
@@ -32,7 +33,7 @@ test_features = torch.tensor(ds_test[readout_input]).flatten(1)
 
 # With 512 features the TabICL blows up memory usage...
 # Use PCA to reduce embedding dimension.
-pca = PCA(n_components=64).fit(train_features)
+pca = PCA(n_components=128).fit(train_features)
 
 X_train_pca = pca.transform(train_features)
 X_val_pca = pca.transform(val_features)
