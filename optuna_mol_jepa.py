@@ -96,4 +96,4 @@ study = optuna.create_study(
     load_if_exists=True, # lets the script continue from saved trials.
 ) # create a new study
 
-study.optimize(objective, n_trials=50)  # Invoke optimization of the objective function.
+study.optimize(objective, n_trials=100)  # Invoke optimization of the objective function.
