@@ -1,0 +1,18 @@
+# @package _global_
+# Readout head on cached frozen Atom-JEPA embeddings
+# Encoder not loaded  so runs way faster
+defaults:
+  - override /readout: mlp
+
+model:
+  name: cached_jepa
+  type: cached_jepa
+  cache: data/cache
+  layer: 0
+  readout_lr: 1.0e-3
+
+train:
+  epochs: 50
+  batch_size: 32
+  weight_decay: 1.0e-4
+  grad_clip: 1.0

@@ -1,0 +1,7 @@
+# Rank-constrained linear readout
+type: lowrank
+rank: 64
+dropout: 0.0
+norm: false
+
+# Sweep rank over something like 8, 16, 32, 64, 128 to trace capacity against performance.

@@ -1,0 +1,5 @@
+# Keep these equal to conf/readout/mlp.yaml so the only difference is the norm.
+type: norm_mlp
+hidden_dim: 256
+num_layers: 3
+dropout: 0.1
