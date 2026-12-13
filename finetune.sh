@@ -36,4 +36,9 @@ for f in train val test; do
     [[ -f "data/$TASK/$f.csv" ]] || { echo "Missing data/$TASK/$f.csv; run prepare_data.sh first" >&2; exit 2; }
 done
 # Results go to runs/<task>/<model>/<timestamp>/ (set in conf/config.yaml).
-python -u finetune.py model="$MODEL" task="$TASK" seed=42 device=cuda $OVERRIDES
+
+# add a seed to chnage during final comparison
+SEED="${SEED:-42}"
+python -u finetune.py model="$MODEL" task="$TASK" seed="$SEED" device=cuda $OVERRIDES
+
+# python -u finetune.py model="$MODEL" task="$TASK" seed=42 device=cuda $OVERRIDES
